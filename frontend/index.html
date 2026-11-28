@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operation Dead Drop — Autonomous Minefield Navigation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <header class="app-header">
+    <div class="header-brand">
+      <div class="brand-icon">🧭</div>
+      <div>
+        <h1 class="brand-title">OPERATION DEAD DROP</h1>
+        <p class="brand-subtitle">Autonomous Minefield Navigation Agent</p>
+      </div>
+    </div>
+
+    <!-- Dynamic Map Selector -->
+    <div class="header-controls">
+      <label for="map-select" class="control-label">Select Map:</label>
+      <select id="map-select" class="map-dropdown" aria-label="Select Battlefield Map">
+        <option value="" disabled selected>Loading sectors...</option>
+      </select>
+      <span id="map-difficulty" class="badge-difficulty diff-moderate">Loading...</span>
+    </div>
+  </header>
+
+  <!-- Main Content Layout -->
+  <main class="main-container">
+    <!-- LEFT: Main 8x8 Grid & Controls -->
+    <section class="grid-section">
+      <div class="section-card">
+        <div class="section-header">
+          <div>
+            <h2>SIMULATION GRID (8×8)</h2>
+            <div id="map-description" class="map-desc-text"></div>
+          </div>
+          <span class="coord-hint">Rows: 8 (North) to 1 (South) • Columns: 1 (West) to 8 (East)</span>
+        </div>
+
+        <!-- 8x8 Grid Canvas -->
+        <div class="grid-wrapper">
+          <div id="simulation-grid" class="grid-board"></div>
+        </div>
+
+        <!-- Simple Visual Legend -->
+        <div class="grid-legend">
+          <div class="legend-item"><span class="legend-swatch swatch-agent"></span> Agent</div>
+          <div class="legend-item"><span class="legend-swatch swatch-start"></span> Start (1,1)</div>
+          <div class="legend-item"><span class="legend-swatch swatch-visited"></span> Visited</div>
+          <div class="legend-item"><span class="legend-swatch swatch-file"></span> File Found</div>
+          <div class="legend-item"><span class="legend-swatch swatch-mine"></span> Mine Found</div>
+          <div class="legend-item"><span class="legend-swatch swatch-unknown"></span> Undiscovered</div>
+        </div>
+
+        <!-- Three Control Buttons -->
+        <div class="controls-bar">
+          <button id="btn-start" class="btn btn-primary">▶ Start Simulation</button>
+          <button id="btn-step" class="btn btn-secondary">⏭ Next Step</button>
+          <button id="btn-reset" class="btn btn-neutral">↺ Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: Simple Status Panel & Event Log -->
+    <section class="info-section">
+      <!-- 2. Simple Status Panel -->
+      <div class="section-card status-panel">
+        <div class="section-header">
+          <h2>MISSION STATUS</h2>
+        </div>
+
+        <div class="status-list">
+          <div class="status-row">
+            <span class="status-label">Current Position</span>
+            <span id="status-position" class="status-value">Row 1, Column 1</span>
+          </div>
+
+          <div class="status-row">
+            <span class="status-label">Actions</span>
+            <span id="status-actions" class="status-value">0 used / 100 remaining</span>
+          </div>
+
+          <div class="status-row">
+            <span class="status-label">Agent Status</span>
+            <span id="status-agent" class="status-badge badge-exploring">Exploring</span>
+          </div>
+
+          <div class="status-row">
+            <span class="status-label">Last Action</span>
+            <span id="status-last-action" class="status-value">None (Start)</span>
+          </div>
+
+          <div class="status-row">
+            <span class="status-label">Latest Observation</span>
+            <span id="status-observation" class="status-value">No Tremor | Signal: None</span>
+          </div>
+
+          <div class="status-row">
+            <span class="status-label">File Status</span>
+            <span id="status-file" class="status-badge badge-not-found">Not Found</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Simple Event Log -->
+      <div class="section-card event-card">
+        <div class="section-header">
+          <h2>EVENT LOG</h2>
+          <span class="log-indicator">Live</span>
+        </div>
+
+        <div id="event-log" class="event-log-box">
+          <!-- Plain English events appended dynamically -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
