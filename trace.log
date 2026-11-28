@@ -1,0 +1,232 @@
+================================================================================
+OPERATION DEAD DROP — EXECUTION & PROOF TRACE: map_B
+================================================================================
+  |-- [ML INFERENCE - MULTILATERATION] Estimated file at (8, 1) with RSSI residual SSE=0.095 (confidence=83.2%)
+  |-- [ML INFERENCE - PING_CLUSTERING] DBSCAN isolated primary cluster at (8, 1) (centroid=(7.760322580645161, 1.24)) with 69.0% confidence
+  |-- [ML INFERENCE - INTEL_CLASSIFIER] Report R01 (FILE at (8, 1)): Trusted (P=0.763)
+  |-- [ML INFERENCE - INTEL_CLASSIFIER] Report R06 (FILE at (8, 1)): Trusted (P=0.966)
+  |-- [ML INFERENCE - INTEL_CLASSIFIER] Report R08 (MINE at (8, 4)): Trusted (P=0.894)
+  |-- [ML INFERENCE - INTEL_CLASSIFIER] Report R09 (MINE at (5, 2)): Trusted (P=0.520)
+  |-- [ML INFERENCE - INTEL_CLASSIFIER] Report R11 (MINE at (4, 6)): Trusted (P=0.861)
+
+[STEP 001 - PERCEPT] Position: (1, 1) | Tremor: False | Signal: NONE | Actions Remaining: 100
+  |-- [LOGIC PROOF] Cell (1, 1) is proven SAFETY_ORIGIN.
+  |   Applied Rule: 'NoTremorSafetyRule'
+  |   Justifying Premises: Observed Tremor=False at (1, 1); All cardinal neighbours [(2, 1), (1, 2)] confirmed safe
+  |-- [ACTION 001] ('MOVE', 'N') -> Result: OK at (2, 1)
+  |   Decision Rationale: Navigating to proven safe frontier cell (2, 1) targeting (8, 1)
+
+[STEP 002 - PERCEPT] Position: (2, 1) | Tremor: False | Signal: NONE | Actions Remaining: 99
+  |-- [LOGIC PROOF] Cell (2, 1) is proven SAFETY_ORIGIN.
+  |   Applied Rule: 'NoTremorSafetyRule'
+  |   Justifying Premises: Observed Tremor=False at (2, 1); All cardinal neighbours [(3, 1), (1, 1), (2, 2)] confirmed safe
+  |-- [ACTION 002] ('MOVE', 'N') -> Result: OK at (3, 1)
+  |   Decision Rationale: Navigating to proven safe frontier cell (3, 1) targeting (8, 1)
+
+[STEP 003 - PERCEPT] Position: (3, 1) | Tremor: False | Signal: NONE | Actions Remaining: 98
+  |-- [LOGIC PROOF] Cell (3, 1) is proven SAFETY_ORIGIN.
+  |   Applied Rule: 'NoTremorSafetyRule'
+  |   Justifying Premises: Observed Tremor=False at (3, 1); All cardinal neighbours [(4, 1), (2, 1), (3, 2)] confirmed safe
+  |-- [ACTION 003] ('MOVE', 'N') -> Result: OK at (4, 1)
+  |   Decision Rationale: Navigating to proven safe frontier cell (4, 1) targeting (8, 1)
+
+[STEP 004 - PERCEPT] Position: (4, 1) | Tremor: False | Signal: NONE | Actions Remaining: 97
+  |-- [LOGIC PROOF] Cell (4, 1) is proven SAFETY_ORIGIN.
+  |   Applied Rule: 'NoTremorSafetyRule'
+  |   Justifying Premises: Observed Tremor=False at (4, 1); All cardinal neighbours [(5, 1), (3, 1), (4, 2)] confirmed safe
+  |-- [ACTION 004] ('MOVE', 'N') -> Result: OK at (5, 1)
+  |   Decision Rationale: Navigating to proven safe frontier cell (5, 1) targeting (8, 1)
+
+[STEP 005 - PERCEPT] Position: (5, 1) | Tremor: True | Signal: NONE | Actions Remaining: 96
+  |-- [ACTION 005] ('MOVE', 'S') -> Result: OK at (4, 1)
+  |   Decision Rationale: Navigating to proven safe frontier cell (4, 2) targeting (8, 1)
+
+[STEP 006 - PERCEPT] Position: (4, 1) | Tremor: False | Signal: NONE | Actions Remaining: 95
+  |-- [LOGIC PROOF] Cell (4, 1) is proven SAFETY_ORIGIN.
+  |   Applied Rule: 'NoTremorSafetyRule'
+  |   Justifying Premises: Observed Tremor=False at (4, 1); All cardinal neighbours [(5, 1), (3, 1), (4, 2)] confirmed safe
+  |-- [ACTION 006] ('MOVE', 'E') -> Result: OK at (4, 2)
+  |   Decision Rationale: Following BFS safe exploration corridor toward (8, 1)
+
+[STEP 007 - PERCEPT] Position: (4, 2) | Tremor: True | Signal: NONE | Actions Remaining: 94
+  |-- [ACTION 007] ('MOVE', 'S') -> Result: OK at (3, 2)
+  |   Decision Rationale: Navigating to proven safe frontier cell (3, 2) targeting (8, 1)
+
+[STEP 008 - PERCEPT] Position: (3, 2) | Tremor: False | Signal: NONE | Actions Remaining: 93
+  |-- [LOGIC PROOF] Cell (3, 2) is proven SAFETY_ORIGIN.
+  |   Applied Rule: 'NoTremorSafetyRule'
+  |   Justifying Premises: Observed Tremor=False at (3, 2); All cardinal neighbours [(4, 2), (2, 2), (3, 3), (3, 1)] confirmed safe
+  |-- [ACTION 008] ('MOVE', 'E') -> Result: OK at (3, 3)
+  |   Decision Rationale: Navigating to proven safe frontier cell (3, 3) targeting (8, 1)
+
+[STEP 009 - PERCEPT] Position: (3, 3) | Tremor: False | Signal: NONE | Actions Remaining: 92
+  |-- [LOGIC PROOF] Cell (3, 3) is proven SAFETY_ORIGIN.
+  |   Applied Rule: 'NoTremorSafetyRule'
+  |   Justifying Premises: Observed Tremor=False at (3, 3); All cardinal neighbours [(4, 3), (2, 3), (3, 4), (3, 2)] confirmed safe
+  |-- [ACTION 009] ('MOVE', 'N') -> Result: OK at (4, 3)
+  |   Decision Rationale: Navigating to proven safe frontier cell (4, 3) targeting (8, 1)
+
+[STEP 010 - PERCEPT] Position: (4, 3) | Tremor: False | Signal: NONE | Actions Remaining: 91
+  |-- [LOGIC PROOF] Cell (4, 3) is proven SAFETY_ORIGIN.
+  |   Applied Rule: 'NoTremorSafetyRule'
+  |   Justifying Premises: Observed Tremor=False at (4, 3); All cardinal neighbours [(5, 3), (3, 3), (4, 4), (4, 2)] confirmed safe
+  |-- [ACTION 010] ('MOVE', 'N') -> Result: OK at (5, 3)
+  |   Decision Rationale: Navigating to proven safe frontier cell (5, 3) targeting (8, 1)
+
+[STEP 011 - PERCEPT] Position: (5, 3) | Tremor: True | Signal: NONE | Actions Remaining: 90
+  |-- [ACTION 011] ('MOVE', 'S') -> Result: OK at (4, 3)
+  |   Decision Rationale: Navigating to proven safe frontier cell (4, 4) targeting (8, 1)
+
+[STEP 012 - PERCEPT] Position: (4, 3) | Tremor: False | Signal: NONE | Actions Remaining: 89
+  |-- [LOGIC PROOF] Cell (4, 3) is proven SAFETY_ORIGIN.
+  |   Applied Rule: 'NoTremorSafetyRule'
+  |   Justifying Premises: Observed Tremor=False at (4, 3); All cardinal neighbours [(5, 3), (3, 3), (4, 4), (4, 2)] confirmed safe
+  |-- [ACTION 012] ('MOVE', 'E') -> Result: OK at (4, 4)
+  |   Decision Rationale: Following BFS safe exploration corridor toward (8, 1)
+
+[STEP 013 - PERCEPT] Position: (4, 4) | Tremor: False | Signal: NONE | Actions Remaining: 88
+  |-- [LOGIC PROOF] Cell (4, 4) is proven SAFETY_ORIGIN.
+  |   Applied Rule: 'NoTremorSafetyRule'
+  |   Justifying Premises: Observed Tremor=False at (4, 4); All cardinal neighbours [(5, 4), (3, 4), (4, 5), (4, 3)] confirmed safe
+  |-- [ACTION 013] ('MOVE', 'N') -> Result: OK at (5, 4)
+  |   Decision Rationale: Navigating to proven safe frontier cell (5, 4) targeting (8, 1)
+
+[STEP 014 - PERCEPT] Position: (5, 4) | Tremor: False | Signal: NONE | Actions Remaining: 87
+  |-- [LOGIC PROOF] Cell (5, 4) is proven SAFETY_ORIGIN.
+  |   Applied Rule: 'NoTremorSafetyRule'
+  |   Justifying Premises: Observed Tremor=False at (5, 4); All cardinal neighbours [(6, 4), (4, 4), (5, 5), (5, 3)] confirmed safe
+  |-- [ACTION 014] ('MOVE', 'N') -> Result: OK at (6, 4)
+  |   Decision Rationale: Navigating to proven safe frontier cell (6, 4) targeting (8, 1)
+
+[STEP 015 - PERCEPT] Position: (6, 4) | Tremor: False | Signal: NONE | Actions Remaining: 86
+  |-- [LOGIC PROOF] Cell (6, 4) is proven SAFETY_ORIGIN.
+  |   Applied Rule: 'NoTremorSafetyRule'
+  |   Justifying Premises: Observed Tremor=False at (6, 4); All cardinal neighbours [(7, 4), (5, 4), (6, 5), (6, 3)] confirmed safe
+  |-- [ACTION 015] ('MOVE', 'N') -> Result: OK at (7, 4)
+  |   Decision Rationale: Navigating to proven safe frontier cell (7, 4) targeting (8, 1)
+
+[STEP 016 - PERCEPT] Position: (7, 4) | Tremor: True | Signal: NONE | Actions Remaining: 85
+  |-- [ACTION 016] ('MOVE', 'S') -> Result: OK at (6, 4)
+  |   Decision Rationale: Navigating to proven safe frontier cell (6, 3) targeting (8, 1)
+
+[STEP 017 - PERCEPT] Position: (6, 4) | Tremor: False | Signal: NONE | Actions Remaining: 84
+  |-- [LOGIC PROOF] Cell (6, 4) is proven SAFETY_ORIGIN.
+  |   Applied Rule: 'NoTremorSafetyRule'
+  |   Justifying Premises: Observed Tremor=False at (6, 4); All cardinal neighbours [(7, 4), (5, 4), (6, 5), (6, 3)] confirmed safe
+  |-- [ACTION 017] ('MOVE', 'W') -> Result: OK at (6, 3)
+  |   Decision Rationale: Following BFS safe exploration corridor toward (8, 1)
+
+[STEP 018 - PERCEPT] Position: (6, 3) | Tremor: False | Signal: NONE | Actions Remaining: 83
+  |-- [LOGIC PROOF] Cell (6, 3) is proven SAFETY_ORIGIN.
+  |   Applied Rule: 'NoTremorSafetyRule'
+  |   Justifying Premises: Observed Tremor=False at (6, 3); All cardinal neighbours [(7, 3), (5, 3), (6, 4), (6, 2)] confirmed safe
+  |-- [ACTION 018] ('MOVE', 'W') -> Result: OK at (6, 2)
+  |   Decision Rationale: Navigating to proven safe frontier cell (6, 2) targeting (8, 1)
+
+[STEP 019 - PERCEPT] Position: (6, 2) | Tremor: True | Signal: NONE | Actions Remaining: 82
+  |-- [ACTION 019] ('MOVE', 'E') -> Result: OK at (6, 3)
+  |   Decision Rationale: Navigating to proven safe frontier cell (7, 3) targeting (8, 1)
+
+[STEP 020 - PERCEPT] Position: (6, 3) | Tremor: False | Signal: NONE | Actions Remaining: 81
+  |-- [LOGIC PROOF] Cell (6, 3) is proven SAFETY_ORIGIN.
+  |   Applied Rule: 'NoTremorSafetyRule'
+  |   Justifying Premises: Observed Tremor=False at (6, 3); All cardinal neighbours [(7, 3), (5, 3), (6, 4), (6, 2)] confirmed safe
+  |-- [ACTION 020] ('MOVE', 'N') -> Result: OK at (7, 3)
+  |   Decision Rationale: Following BFS safe exploration corridor toward (8, 1)
+
+[STEP 021 - PERCEPT] Position: (7, 3) | Tremor: False | Signal: NONE | Actions Remaining: 80
+  |-- [LOGIC PROOF] Cell (7, 3) is proven SAFETY_ORIGIN.
+  |   Applied Rule: 'NoTremorSafetyRule'
+  |   Justifying Premises: Observed Tremor=False at (7, 3); All cardinal neighbours [(8, 3), (6, 3), (7, 4), (7, 2)] confirmed safe
+  |-- [ACTION 021] ('MOVE', 'N') -> Result: OK at (8, 3)
+  |   Decision Rationale: Navigating to proven safe frontier cell (8, 3) targeting (8, 1)
+
+[STEP 022 - PERCEPT] Position: (8, 3) | Tremor: True | Signal: WEAK | Actions Remaining: 79
+  |-- [ACTION 022] ('MOVE', 'S') -> Result: OK at (7, 3)
+  |   Decision Rationale: Navigating to proven safe frontier cell (7, 2) targeting (8, 1)
+
+[STEP 023 - PERCEPT] Position: (7, 3) | Tremor: False | Signal: NONE | Actions Remaining: 78
+  |-- [LOGIC PROOF] Cell (7, 3) is proven SAFETY_ORIGIN.
+  |   Applied Rule: 'NoTremorSafetyRule'
+  |   Justifying Premises: Observed Tremor=False at (7, 3); All cardinal neighbours [(8, 3), (6, 3), (7, 4), (7, 2)] confirmed safe
+  |-- [ACTION 023] ('MOVE', 'W') -> Result: OK at (7, 2)
+  |   Decision Rationale: Following BFS safe exploration corridor toward (8, 1)
+
+[STEP 024 - PERCEPT] Position: (7, 2) | Tremor: False | Signal: WEAK | Actions Remaining: 77
+  |-- [LOGIC PROOF] Cell (7, 2) is proven SAFETY_ORIGIN.
+  |   Applied Rule: 'NoTremorSafetyRule'
+  |   Justifying Premises: Observed Tremor=False at (7, 2); All cardinal neighbours [(8, 2), (6, 2), (7, 3), (7, 1)] confirmed safe
+  |-- [ACTION 024] ('MOVE', 'W') -> Result: OK at (7, 1)
+  |   Decision Rationale: Navigating to proven safe frontier cell (7, 1) targeting (8, 1)
+
+[STEP 025 - PERCEPT] Position: (7, 1) | Tremor: False | Signal: STRONG | Actions Remaining: 76
+  |-- [LOGIC PROOF] Cell (7, 1) is proven SAFETY_ORIGIN.
+  |   Applied Rule: 'NoTremorSafetyRule'
+  |   Justifying Premises: Observed Tremor=False at (7, 1); All cardinal neighbours [(8, 1), (6, 1), (7, 2)] confirmed safe
+  |-- [LOGIC PROOF] Cell (7, 1) is proven SIGNAL_PROXIMITY.
+  |   Applied Rule: 'StrongSignalRule'
+  |   Justifying Premises: Observed STRONG signal at (7, 1); File is at Manhattan distance 1
+  |-- [ACTION 025] ('MOVE', 'N') -> Result: FOUND_FILE at (8, 1)
+  |   Decision Rationale: Classified file identified at adjacent cell (8, 1). Retrieving file.
+
+[STEP 026 - PERCEPT] Position: (8, 1) | Tremor: False | Signal: NONE | Actions Remaining: 75
+  |-- [LOGIC PROOF] Cell (8, 1) is proven SAFETY_ORIGIN.
+  |   Applied Rule: 'NoTremorSafetyRule'
+  |   Justifying Premises: Observed Tremor=False at (8, 1); All cardinal neighbours [(7, 1), (8, 2)] confirmed safe
+  |-- [ACTION 026] ('MOVE', 'S') -> Result: OK at (7, 1)
+  |   Decision Rationale: Returning to MP (1, 1) via proven safe path. Remaining path length: 6
+
+[STEP 027 - PERCEPT] Position: (7, 1) | Tremor: False | Signal: NONE | Actions Remaining: 74
+  |-- [LOGIC PROOF] Cell (7, 1) is proven SAFETY_ORIGIN.
+  |   Applied Rule: 'NoTremorSafetyRule'
+  |   Justifying Premises: Observed Tremor=False at (7, 1); All cardinal neighbours [(8, 1), (6, 1), (7, 2)] confirmed safe
+  |-- [ACTION 027] ('MOVE', 'S') -> Result: OK at (6, 1)
+  |   Decision Rationale: Returning to MP (1, 1) via proven safe path. Remaining path length: 5
+
+[STEP 028 - PERCEPT] Position: (6, 1) | Tremor: False | Signal: NONE | Actions Remaining: 73
+  |-- [LOGIC PROOF] Cell (6, 1) is proven SAFETY_ORIGIN.
+  |   Applied Rule: 'NoTremorSafetyRule'
+  |   Justifying Premises: Observed Tremor=False at (6, 1); All cardinal neighbours [(7, 1), (5, 1), (6, 2)] confirmed safe
+  |-- [ACTION 028] ('MOVE', 'S') -> Result: OK at (5, 1)
+  |   Decision Rationale: Returning to MP (1, 1) via proven safe path. Remaining path length: 4
+
+[STEP 029 - PERCEPT] Position: (5, 1) | Tremor: True | Signal: NONE | Actions Remaining: 72
+  |-- [ACTION 029] ('MOVE', 'S') -> Result: OK at (4, 1)
+  |   Decision Rationale: Returning to MP (1, 1) via proven safe path. Remaining path length: 3
+
+[STEP 030 - PERCEPT] Position: (4, 1) | Tremor: False | Signal: NONE | Actions Remaining: 71
+  |-- [LOGIC PROOF] Cell (4, 1) is proven SAFETY_ORIGIN.
+  |   Applied Rule: 'NoTremorSafetyRule'
+  |   Justifying Premises: Observed Tremor=False at (4, 1); All cardinal neighbours [(5, 1), (3, 1), (4, 2)] confirmed safe
+  |-- [ACTION 030] ('MOVE', 'S') -> Result: OK at (3, 1)
+  |   Decision Rationale: Returning to MP (1, 1) via proven safe path. Remaining path length: 2
+
+[STEP 031 - PERCEPT] Position: (3, 1) | Tremor: False | Signal: NONE | Actions Remaining: 70
+  |-- [LOGIC PROOF] Cell (3, 1) is proven SAFETY_ORIGIN.
+  |   Applied Rule: 'NoTremorSafetyRule'
+  |   Justifying Premises: Observed Tremor=False at (3, 1); All cardinal neighbours [(4, 1), (2, 1), (3, 2)] confirmed safe
+  |-- [ACTION 031] ('MOVE', 'S') -> Result: OK at (2, 1)
+  |   Decision Rationale: Returning to MP (1, 1) via proven safe path. Remaining path length: 1
+
+[STEP 032 - PERCEPT] Position: (2, 1) | Tremor: False | Signal: NONE | Actions Remaining: 69
+  |-- [LOGIC PROOF] Cell (2, 1) is proven SAFETY_ORIGIN.
+  |   Applied Rule: 'NoTremorSafetyRule'
+  |   Justifying Premises: Observed Tremor=False at (2, 1); All cardinal neighbours [(3, 1), (1, 1), (2, 2)] confirmed safe
+  |-- [ACTION 032] ('MOVE', 'S') -> Result: OK at (1, 1)
+  |   Decision Rationale: Returning to MP (1, 1) via proven safe path. Remaining path length: 0
+
+[STEP 033 - PERCEPT] Position: (1, 1) | Tremor: False | Signal: NONE | Actions Remaining: 68
+  |-- [LOGIC PROOF] Cell (1, 1) is proven SAFETY_ORIGIN.
+  |   Applied Rule: 'NoTremorSafetyRule'
+  |   Justifying Premises: Observed Tremor=False at (1, 1); All cardinal neighbours [(2, 1), (1, 2)] confirmed safe
+  |-- [ACTION 033] ('EXTRACT',) -> Result: EXTRACTED at (1, 1)
+  |   Decision Rationale: At Mission Point with classified file. Executing mission extraction.
+
+================================================================================
+MISSION SUMMARY:
+  map: map_B
+  file_extracted: True
+  agent_alive: True
+  actions_used: 33
+  actions_left: 67
+================================================================================
